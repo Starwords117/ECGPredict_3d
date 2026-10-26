@@ -35,6 +35,18 @@ from synth import median_beats, stamp, PHASE_PTS
 from model import UNet1D
 from dl_data import meta_of, META_DIM
 
+# 部分文件系统(FAT32/exFAT/网盘)不支持硬链接(WinError 1)——退化为独占改名,
+# 保持官方 save_result "链接目标创建是独占操作、禁止覆盖" 的语义。
+_orig_link = os.link
+def _safe_link(src, dst, *a, **k):
+    try:
+        return _orig_link(src, dst, *a, **k)
+    except OSError:
+        if os.path.exists(dst):
+            raise FileExistsError('输出已存在: %s' % dst)
+        os.rename(src, dst)
+os.link = _safe_link
+
 N_OUT = 60000
 WIN = 5000
 LIMB_IDX = [LEADS12.index(l) for l in LIMB6]
