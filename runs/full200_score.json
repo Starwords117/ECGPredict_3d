@@ -1,0 +1,21 @@
+{
+ "score": 0.7437573795366164,
+ "subject_count": 200,
+ "tasks": {
+  "gen1": {
+   "mean_correlation": 0.8795842870643077
+  },
+  "gen6_scale": {
+   "mean_correlation": 0.5452932328796167,
+   "mean_rmse_uv": 195.33296578940957
+  },
+  "gen6_d6": {
+   "mean_correlation": 0.6705677111382333,
+   "mean_rmse_uv": 184.65544800091186
+  }
+ },
+ "gen6": {
+  "mean_correlation": 0.607930472008925,
+  "mean_rmse_uv": 189.99420689516072
+ }
+}
